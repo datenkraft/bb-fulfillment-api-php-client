@@ -62,6 +62,18 @@ class DeliveryShipment implements AdditionalPropertiesInterface
      */
     public ?string $externalShipmentId;
     /**
+     * Date and time at which the carrier reported the shipment as delivered to the recipient.
+     * Format in ISO 8601.
+     * - If the carrier reported the delivery more than once, this is the earliest report.
+     * - Is null as long as the carrier has not reported the delivery.
+     * A shipment that was set to delivered manually does not count.
+     * - The journal entries with the typeCode `fulfillment_delivered` come from the same source.
+     * `deliveredAt` is the date of the earliest of them.
+     *
+     * @var \DateTime|null
+     */
+    public ?\DateTime $deliveredAt;
+    /**
      * Journal entries regarding the shipment
      *
      * @var list<DeliveryShipmentJournal>
@@ -75,6 +87,6 @@ class DeliveryShipment implements AdditionalPropertiesInterface
     public DeliveryShipmentPackaging $packaging;
     public function definedProperties(): array
     {
-        return ['number' => 'number', 'status' => 'status', 'deliveryService' => 'deliveryService', 'code' => 'code', 'link' => 'link', 'weight' => 'weight', 'weightUnit' => 'weightUnit', 'shipmentLines' => 'shipmentLines', 'externalShipmentId' => 'externalShipmentId', 'journal' => 'journal', 'packaging' => 'packaging'];
+        return ['number' => 'number', 'status' => 'status', 'deliveryService' => 'deliveryService', 'code' => 'code', 'link' => 'link', 'weight' => 'weight', 'weightUnit' => 'weightUnit', 'shipmentLines' => 'shipmentLines', 'externalShipmentId' => 'externalShipmentId', 'deliveredAt' => 'deliveredAt', 'journal' => 'journal', 'packaging' => 'packaging'];
     }
 }

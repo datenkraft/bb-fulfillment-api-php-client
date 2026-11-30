@@ -88,6 +88,26 @@ class DeliveryShipmentNormalizer implements DenormalizerInterface, NormalizerInt
             $object->externalShipmentId = null;
             unset($data['externalShipmentId']);
         }
+        if (\array_key_exists('deliveredAt', $data) && $data['deliveredAt'] !== null) {
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['deliveredAt']);
+            if (false === $date) {
+                if (is_string($data['deliveredAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['deliveredAt'])) {
+                    try {
+                        $date = new \DateTime($data['deliveredAt']);
+                    } catch (\Exception) {
+                        throw new \Datenkraft\Backbone\Client\FulfillmentApi\Generated\Runtime\Normalizer\InvalidDateException($data['deliveredAt'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \Datenkraft\Backbone\Client\FulfillmentApi\Generated\Runtime\Normalizer\InvalidDateException($data['deliveredAt'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->deliveredAt = $date;
+            unset($data['deliveredAt']);
+        }
+        elseif (\array_key_exists('deliveredAt', $data)) {
+            $object->deliveredAt = null;
+            unset($data['deliveredAt']);
+        }
         if (\array_key_exists('journal', $data)) {
             $values_1 = [];
             foreach ($data['journal'] as $value_1) {
@@ -141,6 +161,9 @@ class DeliveryShipmentNormalizer implements DenormalizerInterface, NormalizerInt
         }
         if (array_key_exists('externalShipmentId', get_object_vars($data)) && null !== ($data->externalShipmentId ?? null)) {
             $dataArray['externalShipmentId'] = $data->externalShipmentId;
+        }
+        if (array_key_exists('deliveredAt', get_object_vars($data)) && null !== ($data->deliveredAt ?? null)) {
+            $dataArray['deliveredAt'] = $data->deliveredAt?->format('Y-m-d\TH:i:sP');
         }
         if (array_key_exists('journal', get_object_vars($data)) && null !== ($data->journal ?? null)) {
             $values_1 = [];
