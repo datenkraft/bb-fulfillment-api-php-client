@@ -86,6 +86,13 @@ class DeliveryShipmentNormalizer implements DenormalizerInterface, NormalizerInt
         elseif (\array_key_exists('externalShipmentId', $data) && $data['externalShipmentId'] === null) {
             $object->setExternalShipmentId(null);
         }
+        if (\array_key_exists('deliveredAt', $data) && $data['deliveredAt'] !== null) {
+            $object->setDeliveredAt(\DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['deliveredAt']));
+            unset($data['deliveredAt']);
+        }
+        elseif (\array_key_exists('deliveredAt', $data) && $data['deliveredAt'] === null) {
+            $object->setDeliveredAt(null);
+        }
         if (\array_key_exists('journal', $data)) {
             $values_1 = [];
             foreach ($data['journal'] as $value_1) {
@@ -138,6 +145,9 @@ class DeliveryShipmentNormalizer implements DenormalizerInterface, NormalizerInt
         }
         if ($data->isInitialized('externalShipmentId')) {
             $dataArray['externalShipmentId'] = $data->getExternalShipmentId();
+        }
+        if ($data->isInitialized('deliveredAt')) {
+            $dataArray['deliveredAt'] = $data->getDeliveredAt()?->format('Y-m-d\TH:i:sP');
         }
         if ($data->isInitialized('journal') && null !== $data->getJournal()) {
             $values_1 = [];

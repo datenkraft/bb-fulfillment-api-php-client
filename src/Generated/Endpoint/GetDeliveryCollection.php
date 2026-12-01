@@ -21,6 +21,20 @@ class GetDeliveryCollection extends \Datenkraft\Backbone\Client\FulfillmentApi\G
     - The order numbers in the filter must be unique.
     - A single order number can have a maximum length of 59 characters.
     *    "filter[allShipmentsHaveExternalShipmentIds]"?: bool, //A filter to only return deliveries where all shipments have an external shipment ID or not.
+    *    "filter[shipmentDeliveredDateFrom]"?: string, //A date in the format YYYY-MM-DD. Only deliveries are returned where the carrier reported
+    at least one shipment as delivered on or after this date (inclusive, from 00:00:00).
+    - The day is in the time zone Europe/Vienna.
+    - Can be used on its own or together with `filter[shipmentDeliveredDateTo]`.
+    - The filter matches every delivery report of the carrier, not only the earliest one.
+    If the carrier reported a shipment as delivered more than once, the `deliveredAt` of the shipment
+    (the earliest report) can be before the given period.
+    *    "filter[shipmentDeliveredDateTo]"?: string, //A date in the format YYYY-MM-DD. Only deliveries are returned where the carrier reported
+    at least one shipment as delivered on or before this date (inclusive, until 23:59:59).
+    - The day is in the time zone Europe/Vienna.
+    - Can be used on its own or together with `filter[shipmentDeliveredDateFrom]`.
+    - The filter matches every delivery report of the carrier, not only the earliest one.
+    If the carrier reported a shipment as delivered more than once, the `deliveredAt` of the shipment
+    (the earliest report) can be before the given period.
     * } $queryParameters
     */
     public function __construct(array $queryParameters = [])
@@ -47,7 +61,7 @@ class GetDeliveryCollection extends \Datenkraft\Backbone\Client\FulfillmentApi\G
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['page', 'pageSize', 'paginationMode', 'shopCode', 'filter[orderNumber]', 'filter[allShipmentsHaveExternalShipmentIds]']);
+        $optionsResolver->setDefined(['page', 'pageSize', 'paginationMode', 'shopCode', 'filter[orderNumber]', 'filter[allShipmentsHaveExternalShipmentIds]', 'filter[shipmentDeliveredDateFrom]', 'filter[shipmentDeliveredDateTo]']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults(['paginationMode' => 'default']);
         $optionsResolver->addAllowedTypes('page', ['int']);
@@ -56,6 +70,8 @@ class GetDeliveryCollection extends \Datenkraft\Backbone\Client\FulfillmentApi\G
         $optionsResolver->addAllowedTypes('shopCode', ['string']);
         $optionsResolver->addAllowedTypes('filter[orderNumber]', ['string']);
         $optionsResolver->addAllowedTypes('filter[allShipmentsHaveExternalShipmentIds]', ['bool']);
+        $optionsResolver->addAllowedTypes('filter[shipmentDeliveredDateFrom]', ['string']);
+        $optionsResolver->addAllowedTypes('filter[shipmentDeliveredDateTo]', ['string']);
         return $optionsResolver;
     }
     /**
