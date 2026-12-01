@@ -69,6 +69,18 @@ class DeliveryShipment extends \ArrayObject
      */
     protected $externalShipmentId;
     /**
+    * Date and time at which the carrier reported the shipment as delivered to the recipient.
+    Format in ISO 8601.
+    - If the carrier reported the delivery more than once, this is the earliest report.
+    - Is null as long as the carrier has not reported the delivery.
+    A shipment that was set to delivered manually does not count.
+    - The journal entries with the typeCode `fulfillment_delivered` come from the same source.
+    `deliveredAt` is the date of the earliest of them.
+    *
+    * @var \DateTime|null
+    */
+    protected $deliveredAt;
+    /**
      * Journal entries regarding the shipment
      *
      * @var list<DeliveryShipmentJournal>
@@ -280,6 +292,40 @@ class DeliveryShipment extends \ArrayObject
     {
         $this->initialized['externalShipmentId'] = true;
         $this->externalShipmentId = $externalShipmentId;
+        return $this;
+    }
+    /**
+    * Date and time at which the carrier reported the shipment as delivered to the recipient.
+    Format in ISO 8601.
+    - If the carrier reported the delivery more than once, this is the earliest report.
+    - Is null as long as the carrier has not reported the delivery.
+    A shipment that was set to delivered manually does not count.
+    - The journal entries with the typeCode `fulfillment_delivered` come from the same source.
+    `deliveredAt` is the date of the earliest of them.
+    *
+    * @return \DateTime|null
+    */
+    public function getDeliveredAt(): ?\DateTime
+    {
+        return $this->deliveredAt;
+    }
+    /**
+    * Date and time at which the carrier reported the shipment as delivered to the recipient.
+    Format in ISO 8601.
+    - If the carrier reported the delivery more than once, this is the earliest report.
+    - Is null as long as the carrier has not reported the delivery.
+    A shipment that was set to delivered manually does not count.
+    - The journal entries with the typeCode `fulfillment_delivered` come from the same source.
+    `deliveredAt` is the date of the earliest of them.
+    *
+    * @param \DateTime|null $deliveredAt
+    *
+    * @return self
+    */
+    public function setDeliveredAt(?\DateTime $deliveredAt): self
+    {
+        $this->initialized['deliveredAt'] = true;
+        $this->deliveredAt = $deliveredAt;
         return $this;
     }
     /**
