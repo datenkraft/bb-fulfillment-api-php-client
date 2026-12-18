@@ -19,10 +19,12 @@ class ProductDraft extends \ArrayObject
      */
     protected $productNumber;
     /**
-     * Title of the Product
-     *
-     * @var string
-     */
+    * Title of the Product.
+    The limit is lower than for products, because the contents (e.g. ", 75 ml") are appended to the title
+    when the product is created from the draft.
+    *
+    * @var string
+    */
     protected $productTitle;
     /**
      * Amount of the product contents
@@ -176,21 +178,25 @@ class ProductDraft extends \ArrayObject
         return $this;
     }
     /**
-     * Title of the Product
-     *
-     * @return string
-     */
+    * Title of the Product.
+    The limit is lower than for products, because the contents (e.g. ", 75 ml") are appended to the title
+    when the product is created from the draft.
+    *
+    * @return string
+    */
     public function getProductTitle(): string
     {
         return $this->productTitle;
     }
     /**
-     * Title of the Product
-     *
-     * @param string $productTitle
-     *
-     * @return self
-     */
+    * Title of the Product.
+    The limit is lower than for products, because the contents (e.g. ", 75 ml") are appended to the title
+    when the product is created from the draft.
+    *
+    * @param string $productTitle
+    *
+    * @return self
+    */
     public function setProductTitle(string $productTitle): self
     {
         $this->initialized['productTitle'] = true;
