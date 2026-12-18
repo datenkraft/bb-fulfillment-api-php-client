@@ -18,7 +18,9 @@ class NewProductDraft implements AdditionalPropertiesInterface
      */
     public string $productNumber;
     /**
-     * Title of the Product
+     * Title of the Product.
+     * The limit is lower than for products, because the contents (e.g. ", 75 ml") are appended to the title
+     * when the product is created from the draft.
      *
      * @var string
      */
